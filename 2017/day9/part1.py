@@ -46,4 +46,56 @@ Your goal is to find the total score for all groups in your input. Each group is
 {{<ab>},{<ab>},{<ab>},{<ab>}}, score of 1 + 2 + 2 + 2 + 2 = 9.
 {{<!!>},{<!!>},{<!!>},{<!!>}}, score of 1 + 2 + 2 + 2 + 2 = 9.
 {{<a!>},{<a!>},{<a!>},{<ab>}}, score of 1 + 2 = 3.
+
+Now, you're ready to remove the garbage.
+
+To prove you've removed it, you need to count all of the characters within the garbage.
+The leading and trailing < and > don't count, nor do any canceled characters or the ! doing the canceling.
+
+<>, 0 characters.
+<random characters>, 17 characters.
+<<<<>, 3 characters.
+<{!>}>, 2 characters.
+<!!>, 0 characters.
+<!!!>>, 0 characters.
+<{o"i!a,<{i<a>, 10 characters.
+How many non-canceled characters are within the garbage in your puzzle input?
 """
+
+stream = open("input.txt").read()
+
+score = 0
+depth = 0
+garbage = 0
+
+is_garbage = False
+is_cancel = False
+
+for letter in stream:
+    if is_cancel:
+        is_cancel = False
+        continue
+
+    if letter == "!":
+        is_cancel = True
+        continue
+
+    if is_garbage:
+        if letter == ">":
+            is_garbage = False
+        else:
+            garbage += 1
+        continue
+
+    if letter == "<":
+        is_garbage = True
+
+    elif letter == "{":
+        depth += 1
+
+    elif letter == "}":
+        score += depth
+        depth -= 1
+
+print(score)
+print(garbage)
