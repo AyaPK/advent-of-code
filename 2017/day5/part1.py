@@ -68,5 +68,5 @@ def part2(inp):
         count += 1
     return(count)
 
-# print(part1(instructions))
+# print(day1(instructions))
 print(part2(instructions))
